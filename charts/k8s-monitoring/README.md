@@ -82,7 +82,7 @@ The Prometheus and Loki services may be hosted on the same cluster, or remotely 
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | petewall | <pete.wall@grafana.com> |  |
 | skl | <stephen.lang@grafana.com> |  |
@@ -95,9 +95,9 @@ The Prometheus and Loki services may be hosted on the same cluster, or remotely 
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://grafana.github.io/helm-charts | grafana-agent | 0.31.1 |
-| https://grafana.github.io/helm-charts | grafana-agent-events(grafana-agent) | 0.31.1 |
-| https://grafana.github.io/helm-charts | grafana-agent-logs(grafana-agent) | 0.31.1 |
+| https://grafana.github.io/helm-charts | grafana-agent | 0.44.2 |
+| https://grafana.github.io/helm-charts | grafana-agent-events(grafana-agent) | 0.44.2 |
+| https://grafana.github.io/helm-charts | grafana-agent-logs(grafana-agent) | 0.44.2 |
 | https://opencost.github.io/opencost-helm-chart | opencost | 1.28.0 |
 | https://prometheus-community.github.io/helm-charts | kube-state-metrics | 5.15.3 |
 | https://prometheus-community.github.io/helm-charts | prometheus-node-exporter | 4.25.0 |
@@ -260,21 +260,21 @@ The Prometheus and Loki services may be hosted on the same cluster, or remotely 
 | metrics.kubeControllerManager.extraRelabelingRules | string | `""` | Rule blocks to be added to the discovery.relabel component for the Kube Controller Manager. See https://grafana.com/docs/agent/latest/flow/reference/components/discovery.relabel/#rule-block |
 | metrics.kubeControllerManager.metricsTuning.excludeMetrics | list | `[]` | Metrics to drop. Can use regex. |
 | metrics.kubeControllerManager.metricsTuning.includeMetrics | list | `[]` | Metrics to keep. Can use regex. An empty list means keep all. |
-| metrics.kubeControllerManager.port | int | `10257` |  |
+| metrics.kubeControllerManager.port | int | `10257` | Port number used by the Kube Controller Manager, set by --secure-port. |
 | metrics.kubeControllerManager.scrapeInterval | string | 60s | How frequently to scrape metrics from the Kube Controller Manager Overrides metrics.scrapeInterval |
 | metrics.kubeProxy.enabled | bool | `false` | Scrape metrics from the Kube Proxy |
 | metrics.kubeProxy.extraMetricRelabelingRules | string | `""` | Rule blocks to be added to the prometheus.relabel component for the Kube Proxy. See https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.relabel/#rule-block |
 | metrics.kubeProxy.extraRelabelingRules | string | `""` | Rule blocks to be added to the discovery.relabel component for the Kube Proxy. See https://grafana.com/docs/agent/latest/flow/reference/components/discovery.relabel/#rule-block |
 | metrics.kubeProxy.metricsTuning.excludeMetrics | list | `[]` | Metrics to drop. Can use regex. |
 | metrics.kubeProxy.metricsTuning.includeMetrics | list | `[]` | Metrics to keep. Can use regex. An empty list means keep all. |
-| metrics.kubeProxy.port | int | `10249` |  |
+| metrics.kubeProxy.port | int | `10249` | Port number used by the Kube Proxy, set in --metrics-bind-address. |
 | metrics.kubeProxy.scrapeInterval | string | 60s | How frequently to scrape metrics from the Kube Proxy Overrides metrics.scrapeInterval |
 | metrics.kubeScheduler.enabled | bool | `false` | Scrape metrics from the Kube Scheduler |
 | metrics.kubeScheduler.extraMetricRelabelingRules | string | `""` | Rule blocks to be added to the prometheus.relabel component for the Kube Scheduler. See https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.relabel/#rule-block |
 | metrics.kubeScheduler.extraRelabelingRules | string | `""` | Rule blocks to be added to the discovery.relabel component for the Kube Scheduler. See https://grafana.com/docs/agent/latest/flow/reference/components/discovery.relabel/#rule-block |
 | metrics.kubeScheduler.metricsTuning.excludeMetrics | list | `[]` | Metrics to drop. Can use regex. |
 | metrics.kubeScheduler.metricsTuning.includeMetrics | list | `[]` | Metrics to keep. Can use regex. An empty list means keep all. |
-| metrics.kubeScheduler.port | int | `10259` |  |
+| metrics.kubeScheduler.port | int | `10259` | Port number used by the Kube Scheduler, set by --secure-port. |
 | metrics.kubeScheduler.scrapeInterval | string | 60s | How frequently to scrape metrics from the Kube Scheduler Overrides metrics.scrapeInterval |
 | metrics.kubelet.enabled | bool | `true` | Scrape cluster metrics from the Kubelet |
 | metrics.kubelet.extraMetricRelabelingRules | string | `""` | Rule blocks to be added to the prometheus.relabel component for Kubelet. See https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.relabel/#rule-block |
